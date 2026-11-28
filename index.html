@@ -62,7 +62,7 @@
       </ul>
     </div>
     <figure class="portrait">
-      <button type="button" id="surprise" aria-label="Show a random photo">
+      <button type="button" id="surprise" aria-label="Show the next photo">
         <img id="surprise-img" src="images/portrait.jpg" alt="Christian Scaff">
       </button>
       <figcaption id="surprise-caption">Click for Surprise!</figcaption>
@@ -71,17 +71,17 @@
 </div>
 
 <script>
-  // Photos shown when the portrait is clicked. To add one, put the original in
+  // Photos shown in this order as the portrait is clicked. To add one, put the original in
   // images/random/, make a web-sized copy in images/random/small/ with
   //   sips -Z 1350 -s formatOptions 80 images/random/NAME.jpeg --out images/random/small/NAME.jpeg
   // and add a line here; the caption replaces "Click for Surprise!".
-  // The first entry is the original portrait, so clicking can land back on it.
+  // The first entry is the original portrait, so the cycle returns to it.
   var surprises = [
     { src: "images/portrait.jpg",                       caption: "Click for Surprise!", alt: "Christian Scaff" },
     { src: "images/random/small/000045010017.jpeg",           caption: "Me with my Minolta X-700." },
     { src: "images/random/small/20241022_230903300_iOS.jpeg", caption: "Rock climbing at the Knot, Gainesville, FL" },
     { src: "images/random/small/20241023_143105470_iOS.jpeg", caption: "Me as Garfield for Halloween." },
-    { src: "images/random/small/20250330_180922000_iOS.jpeg", caption: "Me modeling as a member of the circus." },
+    { src: "images/random/small/20250330_180922000_iOS.jpeg", caption: "Me as the ringmaster for Swamp Records' circus-themed artist showcase." },
     { src: "images/random/small/000015880015.jpeg",           caption: "Bacana, né?" }
   ];
 
@@ -93,16 +93,11 @@
 
   var current = 0;  // index of the photo on screen; starts on the original portrait
   document.getElementById("surprise").addEventListener("click", function () {
-    var next = current;
-    // pick a different photo from the one already showing
-    while (surprises.length > 1 && next === current) {
-      next = Math.floor(Math.random() * surprises.length);
-    }
-    current = next;
+    current = (current + 1) % surprises.length;  // wraps back to the portrait
     var img = document.getElementById("surprise-img");
-    img.src = surprises[next].src;
-    img.alt = surprises[next].alt || surprises[next].caption;
-    document.getElementById("surprise-caption").textContent = surprises[next].caption;
+    img.src = surprises[current].src;
+    img.alt = surprises[current].alt || surprises[current].caption;
+    document.getElementById("surprise-caption").textContent = surprises[current].caption;
   });
 </script>
 </body>
